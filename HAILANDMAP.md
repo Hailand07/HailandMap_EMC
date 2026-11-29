@@ -448,3 +448,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-11-26 | ÉCOSYSTÈME révision 151, BASE_DE_DONNEES révision 33 : créneau et zone de livraison HailandX appliqués en production — aucun changement pour ce dépôt. |
 | 2026-11-29 | ÉCOSYSTÈME révision 152 : flux client HailandX cible validé et lot A fait (HailandX §68) — aucun changement de code ni de comportement dans HailandMap. |
 | 2026-11-29 | ÉCOSYSTÈME révision 153 : migration HailandX du jour de livraison des missions appliquée en production — aucun changement dans HailandMap. |
+| 2026-11-30 | ÉCOSYSTÈME révision 154, BASE_DE_DONNEES révision 34 : lot B HailandX (étape adresse) ; nouvelle colonne `declarations.contact_phone` (migration à appliquer) — HailandMap ne la lit pas, rien à changer. |
