@@ -452,3 +452,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-12-01 | ÉCOSYSTÈME révision 155, BASE_DE_DONNEES révision 35 : lot C HailandX (appel de confirmation, colonnes sur `orders`, réglage `confirmation_appel`) — rien à changer dans HailandMap. |
 | 2026-12-01 | ÉCOSYSTÈME révision 156, BASE_DE_DONNEES révision 36 : migration HailandX de l'appel de confirmation appliquée en production — rien à changer dans HailandMap. |
 | 2026-12-02 | ÉCOSYSTÈME révision 157, BASE_DE_DONNEES révision 37 : lots D et E HailandX (reçu, SMS de livraison, table `sms_outbox`) — rien à changer dans HailandMap. |
+| 2026-12-02 | ÉCOSYSTÈME révision 158, BASE_DE_DONNEES révision 38 : migration HailandX des SMS de livraison (`sms_outbox`) appliquée en production — rien à changer dans HailandMap. |
