@@ -458,3 +458,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-12-04 | ÉCOSYSTÈME révision 161, BASE_DE_DONNEES révision 41 : SMS HailandX par passerelle Android (statut `remis` sur `sms_outbox`) — rien à changer dans HailandMap. |
 | 2026-12-04 | ÉCOSYSTÈME révision 162, BASE_DE_DONNEES révision 42 : migration HailandX des confirmations de remise SMS appliquée en production — rien à changer dans HailandMap. |
 | 2026-12-04 | ÉCOSYSTÈME révision 163 : passerelle SMS HailandX en service (aucun changement de base) — rien à changer dans HailandMap. |
+| 2026-12-05 | ÉCOSYSTÈME révision 164, BASE_DE_DONNEES révision 43 : nouveaux SMS HailandX (`sms_outbox.kind` commande, annule) — rien à changer dans HailandMap. |
