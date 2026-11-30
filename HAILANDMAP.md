@@ -461,3 +461,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-12-05 | ÉCOSYSTÈME révision 164, BASE_DE_DONNEES révision 43 : nouveaux SMS HailandX (`sms_outbox.kind` commande, annule) — rien à changer dans HailandMap. |
 | 2026-12-06 | ÉCOSYSTÈME révision 165, BASE_DE_DONNEES révision 44 : alertes SMS de l'équipe HailandX (table `team_alert_phones`, extension `pg_net`) — rien à changer dans HailandMap. |
 | 2026-12-06 | ÉCOSYSTÈME révision 166, BASE_DE_DONNEES révision 45 : migration HailandX des alertes SMS appliquée en production — rien à changer dans HailandMap. |
+| 2026-12-07 | ÉCOSYSTÈME révision 167 : mise à jour de la section 14 (parcours client HailandX refait, nouvelle fonction en lecture `fn_shop_quartier` pas encore appliquée). Rien ne change dans ce dépôt. |
