@@ -447,3 +447,18 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-11-26 | ÉCOSYSTÈME révision 150 : livreur partenaire à la place de l'ami du fondateur (§14, §20.1) — aucun changement pour ce dépôt. |
 | 2026-11-26 | ÉCOSYSTÈME révision 151, BASE_DE_DONNEES révision 33 : créneau et zone de livraison HailandX appliqués en production — aucun changement pour ce dépôt. |
 | 2026-11-29 | ÉCOSYSTÈME révision 152 : flux client HailandX cible validé et lot A fait (HailandX §68) — aucun changement de code ni de comportement dans HailandMap. |
+| 2026-11-29 | ÉCOSYSTÈME révision 153 : migration HailandX du jour de livraison des missions appliquée en production — aucun changement dans HailandMap. |
+| 2026-11-30 | ÉCOSYSTÈME révision 154, BASE_DE_DONNEES révision 34 : lot B HailandX (étape adresse) ; nouvelle colonne `declarations.contact_phone` (migration à appliquer) — HailandMap ne la lit pas, rien à changer. |
+| 2026-12-01 | ÉCOSYSTÈME révision 155, BASE_DE_DONNEES révision 35 : lot C HailandX (appel de confirmation, colonnes sur `orders`, réglage `confirmation_appel`) — rien à changer dans HailandMap. |
+| 2026-12-01 | ÉCOSYSTÈME révision 156, BASE_DE_DONNEES révision 36 : migration HailandX de l'appel de confirmation appliquée en production — rien à changer dans HailandMap. |
+| 2026-12-02 | ÉCOSYSTÈME révision 157, BASE_DE_DONNEES révision 37 : lots D et E HailandX (reçu, SMS de livraison, table `sms_outbox`) — rien à changer dans HailandMap. |
+| 2026-12-02 | ÉCOSYSTÈME révision 158, BASE_DE_DONNEES révision 38 : migration HailandX des SMS de livraison (`sms_outbox`) appliquée en production — rien à changer dans HailandMap. |
+| 2026-12-03 | ÉCOSYSTÈME révision 159, BASE_DE_DONNEES révision 39 : lot F HailandX (incidents à la porte : colonnes `parcels.incident_*`, `absent_started_at`, SMS `attente`) — rien à changer dans HailandMap. |
+| 2026-12-03 | ÉCOSYSTÈME révision 160, BASE_DE_DONNEES révision 40 : migration HailandX des incidents à la porte appliquée en production ; lot G (fiches produit par catégorie, sans changement de base) — rien à changer dans HailandMap. |
+| 2026-12-04 | ÉCOSYSTÈME révision 161, BASE_DE_DONNEES révision 41 : SMS HailandX par passerelle Android (statut `remis` sur `sms_outbox`) — rien à changer dans HailandMap. |
+| 2026-12-04 | ÉCOSYSTÈME révision 162, BASE_DE_DONNEES révision 42 : migration HailandX des confirmations de remise SMS appliquée en production — rien à changer dans HailandMap. |
+| 2026-12-04 | ÉCOSYSTÈME révision 163 : passerelle SMS HailandX en service (aucun changement de base) — rien à changer dans HailandMap. |
+| 2026-12-05 | ÉCOSYSTÈME révision 164, BASE_DE_DONNEES révision 43 : nouveaux SMS HailandX (`sms_outbox.kind` commande, annule) — rien à changer dans HailandMap. |
+| 2026-12-06 | ÉCOSYSTÈME révision 165, BASE_DE_DONNEES révision 44 : alertes SMS de l'équipe HailandX (table `team_alert_phones`, extension `pg_net`) — rien à changer dans HailandMap. |
+| 2026-12-06 | ÉCOSYSTÈME révision 166, BASE_DE_DONNEES révision 45 : migration HailandX des alertes SMS appliquée en production — rien à changer dans HailandMap. |
+| 2026-12-07 | ÉCOSYSTÈME révision 167 : mise à jour de la section 14 (parcours client HailandX refait, nouvelle fonction en lecture `fn_shop_quartier` pas encore appliquée). Rien ne change dans ce dépôt. |
