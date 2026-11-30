@@ -463,3 +463,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-12-06 | ÉCOSYSTÈME révision 166, BASE_DE_DONNEES révision 45 : migration HailandX des alertes SMS appliquée en production — rien à changer dans HailandMap. |
 | 2026-12-07 | ÉCOSYSTÈME révision 167 : mise à jour de la section 14 (parcours client HailandX refait, nouvelle fonction en lecture `fn_shop_quartier` pas encore appliquée). Rien ne change dans ce dépôt. |
 | 2026-12-07 | ÉCOSYSTÈME révision 168 : section 14, parcours client validé et `fn_shop_quartier` appliquée en production. Rien ne change dans ce dépôt. |
+| 2026-12-08 | ÉCOSYSTÈME révision 169, BASE_DE_DONNEES révision 46 : HailandX n'a plus d'étape « adresse » (le livreur appelle pour les indications, §82) ; `declarations.located_by` accepte `appel` (migration à appliquer). Rien ne change dans le code de ce dépôt ; un point `appel` n'est pas une adresse relevée. |
