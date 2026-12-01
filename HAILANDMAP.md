@@ -478,3 +478,4 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 | 2026-12-01 | §12 : onglet Revue « Relevés Flotte » (approuver = adresse du client à la porte, certifiable niveau 3 ; refuser avec motif) ; « Demandes » sans les points « appel ». ÉCOSYSTÈME révision 173, BASE_DE_DONNEES révision 50. |
 | 2026-12-01 | ÉCOSYSTÈME révision 174, BASE_DE_DONNEES révision 51 : migration HailandX `2026-12-10_releve_decision.sql` (décision des relevés Flotte) appliquée en production. |
 | 2026-12-01 | ÉCOSYSTÈME révision 175, BASE_DE_DONNEES révision 52 : fonction de lecture `fn_mes_adresses` (page « Mes adresses » de HailandX, §85). Rien ne change dans ce dépôt. |
+| 2026-12-01 | ÉCOSYSTÈME révision 176, BASE_DE_DONNEES révision 53 : `fn_mes_adresses` (HailandX §85) appliquée en production. Rien ne change dans ce dépôt. |
