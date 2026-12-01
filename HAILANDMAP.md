@@ -337,7 +337,7 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 - Le repli « commune inconnue → Ratoma » du calcul administratif (`resolveAdministrativeHierarchy`) peut annoncer Ratoma hors de Conakry : à remplacer par « hors des limites connues ».
 
 
-## 12. Relevés Flotte (HailandX §84, 2026-12-01) — ✅ code ; ⏳ migration `2026-12-10_releve_decision.sql` (dépôt HailandX) à appliquer avant la fusion
+## 12. Relevés Flotte (HailandX §84, 2026-12-01) — ✅ code ; ✅ migration `2026-12-10_releve_decision.sql` (dépôt HailandX) appliquée en production le 2026-12-01
 
 Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle pour les indications, puis à la porte relève la position, la photo de la façade et le nom de l'adresse (§83, table partagée `field_surveys`).
 - **Revue → « Relevés Flotte »** (onglet ouvert par défaut ; `src/v2/views/RelevesPanel.tsx`, `src/lib/releves.ts`) : « À vérifier · n », « Approuvés », « Refusés » ; photo de la façade (stockage privé `hx-preuves`, lien temporaire), nom, repère, livreur, quartier, « Voir la porte sur la carte ».
@@ -476,3 +476,4 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 | 2026-12-01 | ÉCOSYSTÈME révision 171, BASE_DE_DONNEES révision 48 : nouvelle table partagée `field_surveys` (relevés d'emplacement des livreurs, HailandX §83), migration à appliquer. Ce dépôt recevra le lot 3 : l'onglet des relevés à approuver. |
 | 2026-12-01 | ÉCOSYSTÈME révision 172, BASE_DE_DONNEES révision 49 : table `field_surveys` créée en production (relevés des livreurs, HailandX §83). Rien ne change dans le code de ce dépôt. |
 | 2026-12-01 | §12 : onglet Revue « Relevés Flotte » (approuver = adresse du client à la porte, certifiable niveau 3 ; refuser avec motif) ; « Demandes » sans les points « appel ». ÉCOSYSTÈME révision 173, BASE_DE_DONNEES révision 50. |
+| 2026-12-01 | ÉCOSYSTÈME révision 174, BASE_DE_DONNEES révision 51 : migration HailandX `2026-12-10_releve_decision.sql` (décision des relevés Flotte) appliquée en production. |
