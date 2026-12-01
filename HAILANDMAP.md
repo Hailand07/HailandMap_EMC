@@ -336,6 +336,14 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 **E. Autres points relevés** — ⏳
 - Le repli « commune inconnue → Ratoma » du calcul administratif (`resolveAdministrativeHierarchy`) peut annoncer Ratoma hors de Conakry : à remplacer par « hors des limites connues ».
 
+
+## 12. Relevés Flotte (HailandX §84, 2026-12-01) — ✅ code ; ⏳ migration `2026-12-10_releve_decision.sql` (dépôt HailandX) à appliquer avant la fusion
+
+Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle pour les indications, puis à la porte relève la position, la photo de la façade et le nom de l'adresse (§83, table partagée `field_surveys`).
+- **Revue → « Relevés Flotte »** (onglet ouvert par défaut ; `src/v2/views/RelevesPanel.tsx`, `src/lib/releves.ts`) : « À vérifier · n », « Approuvés », « Refusés » ; photo de la façade (stockage privé `hx-preuves`, lien temporaire), nom, repère, livreur, quartier, « Voir la porte sur la carte ».
+- « **Approuver le relevé** » (`fn_releve_accepter`) : l'adresse du client est créée à la porte ; niveau 3 aussitôt si la porte est dans un bâtiment certifié, sinon « **Certifier ce bâtiment (niveau 3)** » ouvre le parcours de certification habituel sur cette adresse. « Refuser… » (`fn_releve_refuser`) demande un motif de 10 caractères.
+- Onglet « Demandes » : les points « à guider par appel » de HailandX n'y figurent plus (`loadDeclarations` les écarte).
+
 ## 10. Journal des mises à jour
 
 | Date | Changement |
@@ -467,3 +475,4 @@ Liste tenue à jour : le fondateur peut en ajouter. ✅ fait · ⏳ à faire · 
 | 2026-12-01 | ÉCOSYSTÈME révision 170, BASE_DE_DONNEES révision 47 : migration HailandX `2026-12-08_guidage_appel.sql` appliquée en production (`located_by = 'appel'`). Rien ne change dans ce dépôt. |
 | 2026-12-01 | ÉCOSYSTÈME révision 171, BASE_DE_DONNEES révision 48 : nouvelle table partagée `field_surveys` (relevés d'emplacement des livreurs, HailandX §83), migration à appliquer. Ce dépôt recevra le lot 3 : l'onglet des relevés à approuver. |
 | 2026-12-01 | ÉCOSYSTÈME révision 172, BASE_DE_DONNEES révision 49 : table `field_surveys` créée en production (relevés des livreurs, HailandX §83). Rien ne change dans le code de ce dépôt. |
+| 2026-12-01 | §12 : onglet Revue « Relevés Flotte » (approuver = adresse du client à la porte, certifiable niveau 3 ; refuser avec motif) ; « Demandes » sans les points « appel ». ÉCOSYSTÈME révision 173, BASE_DE_DONNEES révision 50. |
