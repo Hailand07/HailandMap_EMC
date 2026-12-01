@@ -3011,6 +3011,7 @@ export default function App() {
                   onLinkDeclaration={handleLinkDeclaration}
                   onCertify={handleCertify}
                   onRefuseRequest={handleRefuseRequest}
+                  onAttachmentsChanged={syncAttachments}
                   onRegistryChanged={() => syncData()}
                 />
             </motion.div>

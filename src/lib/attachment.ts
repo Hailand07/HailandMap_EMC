@@ -55,7 +55,7 @@ const DECL_COLUMNS =
 
 /** Déclarations actives (lecture réservée aux agents par la base). */
 export async function loadDeclarations(): Promise<Declaration[]> {
-  const { data, error } = await supabase.from('declarations').select(DECL_COLUMNS).eq('status', 'active').order('created_at', { ascending: false });
+  const { data, error } = await supabase.from('declarations').select(DECL_COLUMNS).eq('status', 'active').neq('located_by', 'appel').order('created_at', { ascending: false });
   if (error) throw error;
   const list = (data ?? []) as unknown as Declaration[];
   // Demandes de certification prioritaires (vendeurs HailandX) : lecture réservée aux agents ; sans effet si la table est illisible.
