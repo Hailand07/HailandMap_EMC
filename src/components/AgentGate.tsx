@@ -11,11 +11,13 @@ import {
   checkAgentAccess,
   displayNameOf,
   fetchAuthCapabilities,
+  fondateurDuNumero,
   getSession,
   onAuthChange,
   sendEmailCode,
   sendPhoneCode,
   setActor,
+  signInFounder,
   signOut,
   verifyEmailCode,
   verifyPhoneCode,
@@ -47,7 +49,10 @@ function formatLocal(raw: string): string {
 
 function LoginScreen({ caps }: { caps: AuthCapabilities }) {
   const [channel, setChannel] = useState<'email' | 'phone'>('phone');
-  const [step, setStep] = useState<'contact' | 'code'>('contact');
+  const [step, setStep] = useState<'contact' | 'code' | 'fondateur'>('contact');
+  const [prenom, setPrenom] = useState('');
+  const [acces, setAcces] = useState('');
+  const [voir, setVoir] = useState(false);
   const [email, setEmail] = useState('');
   const [local, setLocal] = useState('');
   const [code, setCode] = useState('');
@@ -94,6 +99,24 @@ function LoginScreen({ caps }: { caps: AuthCapabilities }) {
         setStep('code');
       }
     );
+  // Fondateur reconnu à son numéro (HailandX §94) : pas de code SMS, accueil à son prénom et code d'accès personnel.
+  const commencer = async () => {
+    if (channel === 'phone' && step === 'contact') {
+      setBusy(true);
+      setError('');
+      const f = await fondateurDuNumero(phone);
+      setBusy(false);
+      if (f !== null) {
+        setPrenom(f);
+        setAcces('');
+        setStep('fondateur');
+        return;
+      }
+    }
+    void send();
+  };
+  const entrer = () =>
+    run(() => signInFounder(phone, acces)).then(() => setAcces(''));
   const verify = (c = code) => run(() => (channel === 'email' ? verifyEmailCode(email.trim(), c.trim()) : verifyPhoneCode(phone, c.trim())));
   const noMethod = caps.known && !caps.email && !caps.phone;
 
@@ -132,7 +155,7 @@ function LoginScreen({ caps }: { caps: AuthCapabilities }) {
             className="flex flex-col gap-6"
             onSubmit={(e) => {
               e.preventDefault();
-              if (!busy && (channel === 'email' ? emailOk : phoneOk)) send();
+              if (!busy && (channel === 'email' ? emailOk : phoneOk)) void commencer();
             }}
           >
             {channel === 'phone' ? (
@@ -176,6 +199,62 @@ function LoginScreen({ caps }: { caps: AuthCapabilities }) {
             <ShieldCheck size={16} className="mt-px shrink-0 text-hx-violet" />
             <span>Accès réservé aux agents autorisés par l’équipe Hailand. Si votre compte n’est pas encore autorisé, vous pourrez nous transmettre votre identifiant à l’étape suivante.</span>
           </div>
+        </>
+      ) : step === 'fondateur' ? (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              setStep('contact');
+              setError('');
+            }}
+            className="inline-flex items-center gap-1.5 self-start text-[13.5px] text-hx-accent-text transition hover:text-[#b5cdf5]"
+          >
+            <ArrowLeft size={15} strokeWidth={2.2} /> Modifier le numéro
+          </button>
+          <div className="flex flex-col gap-3">
+            <span aria-hidden="true" className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-hx-accent text-[26px] font-semibold text-white">
+              {(prenom || 'H').charAt(0).toUpperCase()}
+            </span>
+            <span className="w-fit rounded-full border border-[#3a3a3a] bg-[#262626] px-3 py-1 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-hx-dim">Fondateur · Hailand</span>
+            <h1 className="m-0 text-[28px] font-semibold">{prenom ? `Bon retour, ${prenom}` : 'Bon retour'}</h1>
+            <p className="m-0 text-[14.5px] leading-relaxed text-hx-dim">Content de vous revoir. Entrez votre code d’accès personnel.</p>
+          </div>
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!busy && acces) entrer();
+            }}
+          >
+            <label className="flex flex-col gap-2">
+              <span className="text-[13px] font-semibold">Code d’accès</span>
+              <span className="flex gap-2">
+                <input
+                  type={voir ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  autoFocus
+                  value={acces}
+                  onChange={(e) => {
+                    setAcces(e.target.value);
+                    setError('');
+                  }}
+                  className={`${field} border-hx-line2`}
+                />
+                <button type="button" onClick={() => setVoir((v) => !v)} className="h-12 shrink-0 rounded-[9px] border border-hx-line2 px-3.5 text-[13px] font-semibold text-hx-accent-text">
+                  {voir ? 'Masquer' : 'Afficher'}
+                </button>
+              </span>
+            </label>
+            {error && (
+              <p role="alert" className="m-0 text-sm font-semibold text-hx-warn">
+                {/invalid/i.test(error) || /incorrect/i.test(error) ? 'Code d’accès incorrect.' : error}
+              </p>
+            )}
+            <button type="submit" disabled={busy || !acces} className={primary}>
+              {busy ? 'Connexion…' : <>Entrer <ArrowRight size={17} strokeWidth={2.2} /></>}
+            </button>
+          </form>
         </>
       ) : (
         <>
