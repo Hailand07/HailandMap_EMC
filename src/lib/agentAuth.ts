@@ -104,6 +104,26 @@ export async function signInFounder(phone: string, password: string): Promise<vo
   const { error } = await supabase.auth.signInWithPassword({ phone, password });
   if (error) throw error;
 }
+/**
+ * Téléphone connu (HailandX §94) : identifiant tiré au hasard, gardé dans ce navigateur. Une fois par session, la base le reçoit :
+ * un téléphone nouveau déclenche le SMS « Nouvelle connexion » à l'agent de l'équipe, et chaque connexion est inscrite au Journal.
+ */
+export async function signalerConnexion(userId: string): Promise<void> {
+  try {
+    if (sessionStorage.getItem('hx.appareil.signale') === userId) return;
+    let id = localStorage.getItem('hx.appareil');
+    if (!id || !/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+      const b = new Uint8Array(18);
+      crypto.getRandomValues(b);
+      id = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem('hx.appareil', id);
+    }
+    const { error } = await supabase.rpc('fn_connexion_appareil', { p_appareil: id, p_application: 'hailandmap' });
+    if (!error) sessionStorage.setItem('hx.appareil.signale', userId);
+  } catch {
+    /* hors ligne : on réessaiera à la prochaine session */
+  }
+}
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
 }

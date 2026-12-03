@@ -13,6 +13,7 @@ import {
   fetchAuthCapabilities,
   fondateurDuNumero,
   getSession,
+  signalerConnexion,
   onAuthChange,
   sendEmailCode,
   sendPhoneCode,
@@ -415,7 +416,10 @@ function AgentGateInner({ children }: { children: React.ReactNode }) {
     checkAgentAccess(user).then((a) => {
       if (!alive) return;
       setAccess(a);
-      if (a.state === 'allowed') setActor({ id: user.id, name: displayNameOf(user), role: a.role });
+      if (a.state === 'allowed') {
+        setActor({ id: user.id, name: displayNameOf(user), role: a.role });
+        void signalerConnexion(user.id);
+      }
       else setActor(null);
     });
     return () => {
