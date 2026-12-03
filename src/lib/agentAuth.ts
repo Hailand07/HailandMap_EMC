@@ -99,10 +99,18 @@ export async function fondateurDuNumero(phone: string): Promise<string | null> {
     return null;
   }
 }
-/** Fondateur : code d'accès personnel (mot de passe du compte Supabase), sans SMS. */
-export async function signInFounder(phone: string, password: string): Promise<void> {
-  const { error } = await supabase.auth.signInWithPassword({ phone, password });
+/**
+ * Fondateur : code d'accès personnel, sans SMS (HailandX §94). C'est le code associé à son numéro dans Supabase : un code de connexion
+ * fixe (« numéros d'essai » : aucun SMS n'est envoyé) ou, à défaut, le mot de passe du compte. Mot de passe d'abord, puis code fixe.
+ */
+export async function signInFounder(phone: string, code: string): Promise<void> {
+  const parMotDePasse = await supabase.auth.signInWithPassword({ phone, password: code });
+  if (!parMotDePasse.error) return;
+  if (!/^\d{4,10}$/.test(code.trim())) throw parMotDePasse.error;
+  await supabase.auth.signInWithOtp({ phone, options: { shouldCreateUser: false } });
+  const { data, error } = await supabase.auth.verifyOtp({ phone, token: code.trim(), type: 'sms' });
   if (error) throw error;
+  if (!data.session) throw new Error('invalid');
 }
 /**
  * Téléphone connu (HailandX §94) : identifiant tiré au hasard, gardé dans ce navigateur. Une fois par session, la base le reçoit :
