@@ -87,6 +87,23 @@ export async function verifyPhoneCode(phone: string, token: string): Promise<voi
   const { error } = await supabase.auth.verifyOtp({ phone, token, type: 'sms' });
   if (error) throw error;
 }
+/**
+ * Fondateur reconnu à son numéro (HailandX §94, décision du fondateur, partout sur Hailand) : son prénom pour l'accueil, sinon null.
+ * Fonction de la base partagée `fn_connexion_fondateur` ; en cas d'erreur (réseau), null : le code SMS habituel s'applique.
+ */
+export async function fondateurDuNumero(phone: string): Promise<string | null> {
+  try {
+    const { data, error } = await supabase.rpc('fn_connexion_fondateur', { p_phone: phone });
+    return !error && typeof data === 'string' ? data : null;
+  } catch {
+    return null;
+  }
+}
+/** Fondateur : code d'accès personnel (mot de passe du compte Supabase), sans SMS. */
+export async function signInFounder(phone: string, password: string): Promise<void> {
+  const { error } = await supabase.auth.signInWithPassword({ phone, password });
+  if (error) throw error;
+}
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
 }
