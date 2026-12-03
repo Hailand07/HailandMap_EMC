@@ -204,6 +204,8 @@ Assistant (v2/assistant) ── choix : [Cour / Concession]  ou  [Bâtiment dire
 
 **Fondateurs (2026-12-03, HailandX §94, décision du fondateur)** ✅ : après le numéro, `fondateurDuNumero` (fonction partagée `fn_connexion_fondateur`) reconnaît un fondateur → écran « Bon retour, <prénom> », pastille « Fondateur · Hailand », **code d'accès personnel** (mot de passe du compte Supabase, `signInFounder`), **aucun SMS**. Les autres agents gardent le code SMS. En cas d'erreur réseau sur la reconnaissance, le code SMS habituel s'applique.
 
+**Nouvelle connexion (2026-12-03, HailandX §94)** ✅ : après l'accès accordé, `signalerConnexion` envoie une fois par session l'identifiant de téléphone (tiré au hasard, `hx.appareil`) à `fn_connexion_appareil` (application `hailandmap`) : chaque connexion est inscrite au Journal, et un téléphone nouveau (pas le tout premier) envoie le SMS « Nouvelle connexion » à l'agent.
+
 ## 9 ter. Refonte « Atelier v2 » 📄 validée par le fondateur (2026-10-04) — maquettes seulement, **rien codé**
 
 - **Maquettes validées** (lien privé du fondateur) : https://claude.ai/artifact/SVGJ7XBtzwQQFiVsjsuzNN — 8 artboards : architecture et flux, Atelier, assistant de création (Structure, Vérification), Revue, Registre, Pilotage, Terrain (téléphone).
@@ -483,3 +485,4 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 | 2026-12-01 | ÉCOSYSTÈME révision 176, BASE_DE_DONNEES révision 53 : `fn_mes_adresses` (HailandX §85) appliquée en production. Rien ne change dans ce dépôt. |
 | 2026-12-01 | Nouveau chargement commun (HailandX §87, choix du fondateur) : 7 losanges citron sans fond qui glissent l'un après l'autre dans la place vide, comme un taquin ; `src/components/Chargement.tsx` et classes `hx-glisse*` de `index.css` (copie conforme de HailandX). |
 | 2026-12-03 | Connexion des fondateurs sans SMS (HailandX §94) : reconnus à leur numéro, accueil à leur prénom, code d'accès personnel (`AgentGate`, `fondateurDuNumero`, `signInFounder`). ÉCOSYSTÈME révision 186 : NavigationX mis à l'écart pour le moment. |
+| 2026-12-03 | SMS « Nouvelle connexion » et Journal des connexions de l'équipe (HailandX §94) : `signalerConnexion` dans `AgentGate`. ÉCOSYSTÈME révision 187, BASE_DE_DONNEES révision 61 (`appareils_connus`). |
