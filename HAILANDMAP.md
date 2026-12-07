@@ -348,6 +348,10 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 - « **Approuver le relevé** » (`fn_releve_accepter`) : l'adresse du client est créée à la porte ; niveau 3 aussitôt si la porte est dans un bâtiment certifié, sinon « **Certifier ce bâtiment (niveau 3)** » ouvre le parcours de certification habituel sur cette adresse. « Refuser… » (`fn_releve_refuser`) demande un motif de 10 caractères.
 - Onglet « Demandes » : les points « à guider par appel » de HailandX n'y figurent plus (`loadDeclarations` les écarte).
 
+## 13. Dernier kilomètre : vérification des chemins (HailandX §104, lot DK2) — 📄 plan validé le 2026-12-07 ; ⏳ rien n'est codé
+
+Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la porte du client (lots T1, DK1). HailandMap aura un écran pour **afficher, superposer, affiner et certifier** ces chemins, rattachés à l'adresse ou au bâtiment, avec un niveau de confiance qui monte à chaque passage. Comme pour les relevés Flotte (§12) : Flotte collecte, **seul HailandMap certifie**. Les chemins certifiés complètent l'itinéraire de la livraison suivante jusqu'à la porte (lot DK3). Données gardées pour toujours. Voir `ECOSYSTEME_HAILAND.md` §23 et `ECONOMIE_HAILAND.md`.
+
 ## 10. Journal des mises à jour
 
 | Date | Changement |
@@ -487,3 +491,4 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 | 2026-12-03 | Connexion des fondateurs sans SMS (HailandX §94) : reconnus à leur numéro, accueil à leur prénom, code d'accès personnel (`AgentGate`, `fondateurDuNumero`, `signInFounder`). ÉCOSYSTÈME révision 186 : NavigationX mis à l'écart pour le moment. |
 | 2026-12-03 | SMS « Nouvelle connexion » et Journal des connexions de l'équipe (HailandX §94) : `signalerConnexion` dans `AgentGate`. ÉCOSYSTÈME révision 187, BASE_DE_DONNEES révision 61 (`appareils_connus`). |
 | 2026-12-03 | Correctif connexion des fondateurs : leur code d'accès est le code fixe associé à leur numéro dans Supabase (numéros d'essai), plus un mot de passe ; `signInFounder` essaie le mot de passe puis vérifie ce code (HailandX §94). |
+| 2026-12-07 | §13 : dernier kilomètre (lot DK2 : vérifier et certifier les chemins collectés par Flotte), plan validé ; copie d'`ECOSYSTEME_HAILAND.md` révision 193 et nouveau `ECONOMIE_HAILAND.md` révision 1 — aucun changement fonctionnel de l'appli. |
