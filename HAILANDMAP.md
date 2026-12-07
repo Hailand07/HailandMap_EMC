@@ -494,3 +494,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | §13 : dernier kilomètre (lot DK2 : vérifier et certifier les chemins collectés par Flotte), plan validé ; copie d'`ECOSYSTEME_HAILAND.md` révision 193 et nouveau `ECONOMIE_HAILAND.md` révision 1 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 194 et de `BASE_DE_DONNEES.md` révision 66 (lot C2 de HailandX) — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 195 et de `BASE_DE_DONNEES.md` révision 67 : la table `chemins_dernier_km` existe (collecte DK1 de Flotte), lisible par les agents ; §13 mis à jour — aucun changement fonctionnel de l'appli. |
+| 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 196 et de `BASE_DE_DONNEES.md` révision 68 (comptabilité de HailandX, colonne `agents.finance` avec valeur par défaut) — aucun changement fonctionnel de l'appli. |
