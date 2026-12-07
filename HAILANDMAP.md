@@ -492,3 +492,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-03 | SMS « Nouvelle connexion » et Journal des connexions de l'équipe (HailandX §94) : `signalerConnexion` dans `AgentGate`. ÉCOSYSTÈME révision 187, BASE_DE_DONNEES révision 61 (`appareils_connus`). |
 | 2026-12-03 | Correctif connexion des fondateurs : leur code d'accès est le code fixe associé à leur numéro dans Supabase (numéros d'essai), plus un mot de passe ; `signInFounder` essaie le mot de passe puis vérifie ce code (HailandX §94). |
 | 2026-12-07 | §13 : dernier kilomètre (lot DK2 : vérifier et certifier les chemins collectés par Flotte), plan validé ; copie d'`ECOSYSTEME_HAILAND.md` révision 193 et nouveau `ECONOMIE_HAILAND.md` révision 1 — aucun changement fonctionnel de l'appli. |
+| 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 194 et de `BASE_DE_DONNEES.md` révision 66 (lot C2 de HailandX) — aucun changement fonctionnel de l'appli. |
