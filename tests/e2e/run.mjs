@@ -79,8 +79,10 @@ async function mockSupabase(page, { agent = 'admin', registry = 'ok', writes = [
   await page.route('**/rest/v1/**', async (r) => {
     const req = r.request();
     const table = req.url().split('/rest/v1/')[1].split(/[?/]/)[0];
+    // Les fonctions de lecture (listes de la Revue) passent par POST /rpc : ce ne sont pas des écritures.
+    if (table === 'rpc' && /^rpc\/(fn_releves|fn_chemins|fn_pending_revisions|fn_building_revisions)\b/.test(req.url().split('/rest/v1/')[1])) return r.fulfill({ json: [] });
     if (req.method() !== 'GET') {
-      writes.push({ method: req.method(), table, body: req.postData() || '' });
+      writes.push({ method: req.method(), table: table === 'rpc' ? req.url().split('/rest/v1/')[1].split('?')[0] : table, body: req.postData() || '' });
       return r.fulfill({ status: 201, json: [] });
     }
     if (table === 'agents') return r.fallback();
@@ -152,7 +154,9 @@ async function main() {
       await page.getByRole('button', { name: 'Revue' }).first().waitFor({ timeout: 20000 });
       check('agent autorisé : l’atelier s’ouvre', true);
       await page.waitForTimeout(HAS_TOKEN ? 6000 : 2000);
-      check('aucune écriture vers la base au chargement', writes.length === 0, JSON.stringify(writes.map((w) => `${w.method} ${w.table}`)));
+      // Seules écritures attendues à l'ouverture : la reconnaissance d'un fondateur et le journal de connexion (HailandX §94).
+      const registre = writes.filter((w) => !/^rpc\/fn_connexion_(fondateur|appareil)$/.test(w.table));
+      check('aucune écriture dans le registre au chargement (seul le journal de connexion est écrit)', registre.length === 0, JSON.stringify(registre.map((w) => `${w.method} ${w.table}`)));
       check('aucune erreur de page', errors.length === 0, errors.join(' | ').slice(0, 300));
       check('registre vide : aucune fausse donnée affichée', await page.getByText('0 bâtiments').first().isVisible().catch(() => false));
       for (const mod of ['Revue', 'Registre', 'Pilotage']) {
@@ -175,7 +179,9 @@ async function main() {
       await login(page);
       await page.getByRole('button', { name: 'Revue', exact: true }).first().waitFor({ timeout: 25000 });
       await page.getByRole('button', { name: 'Revue', exact: true }).first().click();
-      check('Revue : onglet « Demandes » avec la déclaration', await page.getByRole('button', { name: 'Demandes · 1' }).isVisible({ timeout: 8000 }).catch(() => false));
+      check('Revue : onglet « Demandes » avec la déclaration', await page.getByRole('button', { name: 'Demandes · 1' }).waitFor({ timeout: 8000 }).then(() => true).catch(() => false));
+      await page.getByRole('button', { name: 'Demandes · 1' }).click().catch(() => {}); // la Revue s'ouvre sur « Relevés Flotte » (§84)
+      await page.getByText('INDICE · POLYGONE OSM (NIVEAU 2)').waitFor({ timeout: 8000 }).catch(() => {});
       check('la déclaration est un indice non officiel (niveau 2)', await page.getByText('INDICE · POLYGONE OSM (NIVEAU 2)').isVisible().catch(() => false));
       check('« vérification demandée » est signalée', await page.getByText(/VÉRIFICATION DEMANDÉE/).first().isVisible().catch(() => false));
       check('aucun bâtiment certifié proche : « le bâtiment reste à créer »', await page.getByText('Aucun : le bâtiment reste à créer.').isVisible().catch(() => false));
@@ -185,7 +191,7 @@ async function main() {
       await page.getByPlaceholder(/Ex\. le bâtiment/).fill('Bâtiment non identifiable : indiquez un repère précis.').catch(() => {});
       await page.getByRole('button', { name: 'Confirmer le refus' }).click().catch(() => {});
       await page.waitForTimeout(1200);
-      check('refus : la décision et son motif sont envoyés à la base', Boolean(writes.find((w) => w.method === 'POST' && w.table === 'rpc' && /p_note/.test(w.body))), JSON.stringify(writes.map((w) => w.table)));
+      check('refus : la décision et son motif sont envoyés à la base', Boolean(writes.find((w) => w.method === 'POST' && w.table.startsWith('rpc') && /p_note/.test(w.body))), JSON.stringify(writes.map((w) => w.table)));
       check('Revue : onglet « Modifications »', await page.getByRole('button', { name: /^Modifications/ }).isVisible().catch(() => false));
       if (HAS_TOKEN) {
         await page.getByRole('button', { name: /Certifier ce bâtiment/ }).click();
@@ -198,6 +204,39 @@ async function main() {
       }
       check('aucune erreur de page (Demandes)', errors.length === 0, errors.join(' | ').slice(0, 300));
       if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/revue-demandes.png` });
+      await page.context().close();
+    }
+
+    // 2 ter. Revue → Chemins (HailandX §104.6, lot DK2) : chemin du dernier kilomètre collecté par Flotte, affiné puis certifié
+    {
+      const errors = [];
+      const decisions = [];
+      const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+      page.on('pageerror', (e) => errors.push(e.message));
+      await mockSupabase(page, { agent: 'admin', registry: 'one' });
+      const N = (m) => 9.5306 + m / 111195;
+      const points = [[-13.6779, N(-30), 1, 6], [-13.6779, N(-15), 2, 5], [-13.67785, N(-8), 3, 48], [-13.6778, N(0), 4, 6], [-13.6776, N(0), 5, 7], [-13.6775, N(1), 6, 5]];
+      const CHEMIN = { id: 'k1', created_at: '2026-12-08T09:00:00Z', statut: 'a_verifier', courier_name: 'Mamadou Bah', adresse: 'Chez Mariama', quartier: 'Coleah Domino', building_id: 'fx-cr003', declaration_id: DECLARATION.id,
+        fin_route_lat: N(-30), fin_route_lng: -13.6779, porte_lat: N(1), porte_lng: -13.6775, points, nb_points: points.length, longueur_m: 72, precision_moy_m: 13, note: null, decided_at: null,
+        points_certifies: null, longueur_certifiee_m: null, passages: 2, autres: [{ id: 'k0', statut: 'certifie', points: [[-13.6779, N(-30)], [-13.6779, N(0)], [-13.6775, N(1)]] }] };
+      await page.route('**/rest/v1/rpc/fn_chemins*', (r) => r.fulfill({ json: [CHEMIN] }));
+      await page.route('**/rest/v1/rpc/fn_chemin_decider*', (r) => { decisions.push(JSON.parse(r.request().postData() || '{}')); return r.fulfill({ status: 204, body: '' }); });
+      await login(page);
+      await page.getByRole('button', { name: 'Revue', exact: true }).first().waitFor({ timeout: 25000 });
+      await page.getByRole('button', { name: 'Revue', exact: true }).first().click();
+      await page.getByRole('button', { name: /^Chemins/ }).click();
+      check('Revue : onglet « Chemins » avec le chemin à vérifier', await page.getByRole('button', { name: /Chez Mariama · Coleah Domino/ }).waitFor({ timeout: 8000 }).then(() => true).catch(() => false));
+      check('Chemins : plan du chemin (brut, affiné, autres passages)', await page.getByRole('img', { name: /Plan du chemin/ }).isVisible().catch(() => false));
+      if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/revue-chemins.png` });
+      await page.getByRole('button', { name: 'Rejeter…' }).click();
+      check('rejet d’un chemin : le motif est exigé (10 caractères)', await page.getByRole('button', { name: 'Confirmer le rejet' }).isDisabled().catch(() => false));
+      await page.getByRole('button', { name: 'Annuler' }).click();
+      await page.getByRole('button', { name: 'Certifier ce chemin' }).click();
+      await page.waitForTimeout(500);
+      const d = decisions[0];
+      check('certification : le tracé affiné est envoyé, sans le point imprécis, et finit à la porte',
+        d?.p_statut === 'certifie' && Array.isArray(d.p_points) && d.p_points.length >= 2 && !d.p_points.some((p) => p[0] === -13.67785) && d.p_points[d.p_points.length - 1][0] === -13.6775, JSON.stringify(d).slice(0, 200));
+      check('aucune erreur de page (Chemins)', errors.length === 0, errors.join(' | ').slice(0, 300));
       await page.context().close();
     }
 
@@ -260,7 +299,7 @@ async function main() {
           check('la fiche est signée par l’agent connecté', row.submitted_by === AGENT_ID, String(row.submitted_by));
           check('statut « actif » et certifié par l’agent', row.status === 'actif' && row.is_validated === true);
         }
-        const rpc = writes.find((w) => w.table === 'rpc');
+        const rpc = writes.find((w) => w.table.startsWith('rpc'));
         check('les unités du bâtiment sont enregistrées après la fiche', Boolean(rpc) && /p_units/.test(rpc.body), rpc ? rpc.body.slice(0, 120) : 'aucun appel');
         if (post) {
           const row = (() => { const b = JSON.parse(post.body); return Array.isArray(b) ? b[0] : b; })();
