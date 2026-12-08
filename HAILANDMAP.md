@@ -348,9 +348,15 @@ Depuis HailandX §82, le client n'indique plus chez lui : le livreur l'appelle p
 - « **Approuver le relevé** » (`fn_releve_accepter`) : l'adresse du client est créée à la porte ; niveau 3 aussitôt si la porte est dans un bâtiment certifié, sinon « **Certifier ce bâtiment (niveau 3)** » ouvre le parcours de certification habituel sur cette adresse. « Refuser… » (`fn_releve_refuser`) demande un motif de 10 caractères.
 - Onglet « Demandes » : les points « à guider par appel » de HailandX n'y figurent plus (`loadDeclarations` les écarte).
 
-## 13. Dernier kilomètre : vérification des chemins (HailandX §104, lot DK2) — 📄 plan validé le 2026-12-07 ; ✅ collecte en place côté Flotte (table `chemins_dernier_km`, lisible par les agents) ; ⏳ écran HailandMap pas encore codé
+## 13. Dernier kilomètre : vérification des chemins (HailandX §104, lots DK2 et DK3) — ✅ code (2026-12-08) ; ✅ migration `2027-01-02_chemins_decision.sql` (dépôt HailandX) appliquée en production
 
 Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la porte du client (lots T1, DK1). HailandMap aura un écran pour **afficher, superposer, affiner et certifier** ces chemins, rattachés à l'adresse ou au bâtiment, avec un niveau de confiance qui monte à chaque passage. Comme pour les relevés Flotte (§12) : Flotte collecte, **seul HailandMap certifie**. Les chemins certifiés complètent l'itinéraire de la livraison suivante jusqu'à la porte (lot DK3). Données gardées pour toujours. Voir `ECOSYSTEME_HAILAND.md` §23 et `ECONOMIE_HAILAND.md`.
+
+- **Revue → « Chemins »** (`src/v2/views/CheminsPanel.tsx`, `src/lib/chemins.ts` testé) : « À vérifier · n », « Bord de route », « Certifiés », « Rejetés » (fonction `fn_chemins`, agents seulement). Plan schématique sans jeton : bâtiments du registre autour, chemin brut (points imprécis en rouge), **autres passages vers la même adresse** (violet), fin de la route (carré), porte (rond rouge), chemin affiné (vert).
+- **Affiner** : retirer les points moins précis que N m (25 par défaut), lisser le tracé (tolérance en mètres, Douglas–Peucker), finir exactement à la porte. Le chemin brut reste intact (`points`) ; le tracé certifié va dans `points_certifies`.
+- **Décider** (`fn_chemin_decider`) : « Certifier ce chemin » (refusé s'il ne finit pas à moins de 40 m de la porte ou s'il est plus de 1,5 fois plus long que le chemin parcouru), « Porte au bord de la route », « Rejeter… » (motif de 10 caractères). « Voir la porte sur la carte » ouvre l'atelier sur la porte.
+- **Ensuite** (DK3, côté HailandX) : à la livraison suivante à cette adresse, Flotte et le suivi du client dessinent ce chemin en pointillé blanc après l'itinéraire, jusqu'à la porte.
+- Banc e2e : parcours « Revue → Chemins » ajouté ; corrigé au passage : la Revue s'ouvre sur « Relevés Flotte » (le banc clique maintenant « Demandes »), les lectures par `rpc` ne comptent plus comme des écritures, le journal de connexion (§94) est la seule écriture attendue à l'ouverture — **31/31 contrôles**.
 
 ## 10. Journal des mises à jour
 
@@ -497,6 +503,7 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 196 et de `BASE_DE_DONNEES.md` révision 68 (comptabilité de HailandX, colonne `agents.finance` avec valeur par défaut) — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 197 et de `BASE_DE_DONNEES.md` révision 69 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 198 et de `BASE_DE_DONNEES.md` révision 70 — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | §13 : **Revue → Chemins** (lot DK2) — vérifier, affiner, certifier, rejeter ou classer « bord de route » les chemins du dernier kilomètre collectés par Flotte ; banc e2e corrigé (31/31). Copie de `BASE_DE_DONNEES.md` révision 76. |
 | 2026-12-08 | Copie de `BASE_DE_DONNEES.md` révision 75 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 74 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 73 — aucun changement fonctionnel de l'appli. |

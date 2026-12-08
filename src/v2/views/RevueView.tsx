@@ -5,6 +5,7 @@ import { MiniMap } from '../common/MiniMap';
 import { fmtDate, levelsOf, natureOf, StatusDot, typeLabel } from '../common/status';
 import { DemandesPanel } from './DemandesPanel';
 import { RelevesPanel } from './RelevesPanel';
+import { CheminsPanel } from './CheminsPanel';
 import { ModificationsPanel } from './ModificationsPanel';
 import { loadPendingRevisions } from '../../lib/revisions';
 import type { Declaration } from '../../lib/attachment';
@@ -29,7 +30,7 @@ interface Props {
   onRegistryChanged: () => void;
 }
 
-type Tab = 'releves' | 'demandes' | 'modifications' | 'todo' | 'contested' | 'done';
+type Tab = 'releves' | 'chemins' | 'demandes' | 'modifications' | 'todo' | 'contested' | 'done';
 
 const CHECKS = [
   'Le point GPS tombe dans le contour',
@@ -42,6 +43,7 @@ const CHECKS = [
 export const RevueView: React.FC<Props> = ({ buildings, profiles, onOpenOnMap, onApprove, onReject, onRequestVisit, declarations, declarationsError, onOpenPoint, onLinkDeclaration, onCertify, onRefuseRequest, onAttachmentsChanged, onRegistryChanged }) => {
   const [pendingMods, setPendingMods] = useState<number | null>(null);
   const [pendingReleves, setPendingReleves] = useState<number | null>(null);
+  const [pendingChemins, setPendingChemins] = useState<number | null>(null);
   useEffect(() => {
     loadPendingRevisions().then((r) => setPendingMods(r.length)).catch(() => {});
   }, []);
@@ -60,7 +62,7 @@ export const RevueView: React.FC<Props> = ({ buildings, profiles, onOpenOnMap, o
       done: buildings.filter((b) => b.status === 'actif' || b.status === 'inactif').sort(sortRecent).slice(0, 60),
     };
   }, [buildings]);
-  const list = tab === 'demandes' || tab === 'modifications' || tab === 'releves' ? [] : groups[tab];
+  const list = tab === 'demandes' || tab === 'modifications' || tab === 'releves' || tab === 'chemins' ? [] : groups[tab];
   const pendingDeclarations = declarations.filter((d) => !d.certified_building_id && d.certification_status !== 'refusee').length;
   const selected = list.find((b) => b.id === selectedId) ?? list[0] ?? null;
 
@@ -103,7 +105,7 @@ export const RevueView: React.FC<Props> = ({ buildings, profiles, onOpenOnMap, o
     const h = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) return;
-      if (tab === 'demandes' || tab === 'modifications' || tab === 'releves') return;
+      if (tab === 'demandes' || tab === 'modifications' || tab === 'releves' || tab === 'chemins') return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const i = selected ? list.findIndex((b) => b.id === selected.id) : -1;
       if (e.key === 'j') setSelectedId(list[Math.min(list.length - 1, i + 1)]?.id ?? null);
@@ -117,12 +119,13 @@ export const RevueView: React.FC<Props> = ({ buildings, profiles, onOpenOnMap, o
 
   const tabBtn = (id: Tab, label: string, n: number) => (
     <button key={id} type="button" onClick={() => { setTab(id); setSelectedId(null); }} className={`h-[30px] rounded-md px-3 text-[12.5px] transition ${tab === id ? 'bg-hx-hover font-semibold text-hx-text' : 'text-hx-dim hover:bg-hx-hover/40'}`}>
-      {label}{id !== 'done' && !(id === 'modifications' && pendingMods === null) && !(id === 'releves' && pendingReleves === null) ? ` · ${n}` : ''}
+      {label}{id !== 'done' && !(id === 'modifications' && pendingMods === null) && !(id === 'releves' && pendingReleves === null) && !(id === 'chemins' && pendingChemins === null) ? ` · ${n}` : ''}
     </button>
   );
   const tabs = (
     <>
       {tabBtn('releves', 'Relevés Flotte', pendingReleves ?? 0)}
+      {tabBtn('chemins', 'Chemins', pendingChemins ?? 0)}
       {tabBtn('demandes', 'Demandes', pendingDeclarations)}
       {tabBtn('modifications', 'Modifications', pendingMods ?? 0)}
       {tabBtn('todo', 'À traiter', groups.todo.length)}
@@ -136,6 +139,14 @@ export const RevueView: React.FC<Props> = ({ buildings, profiles, onOpenOnMap, o
       <div className="flex h-full min-h-0 flex-col bg-hx-base text-hx-text">
         <div className="flex gap-1 border-b border-hx-line bg-hx-panel p-3.5">{tabs}</div>
         <RelevesPanel declarations={declarations} onOpenPoint={onOpenPoint} onChanged={onAttachmentsChanged} onCertify={onCertify} onCount={setPendingReleves} />
+      </div>
+    );
+  }
+  if (tab === 'chemins') {
+    return (
+      <div className="flex h-full min-h-0 flex-col bg-hx-base text-hx-text">
+        <div className="flex gap-1 border-b border-hx-line bg-hx-panel p-3.5">{tabs}</div>
+        <CheminsPanel buildings={buildings} onOpenPoint={onOpenPoint} onCount={setPendingChemins} />
       </div>
     );
   }
