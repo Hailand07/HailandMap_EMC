@@ -503,6 +503,7 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 196 et de `BASE_DE_DONNEES.md` révision 68 (comptabilité de HailandX, colonne `agents.finance` avec valeur par défaut) — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 197 et de `BASE_DE_DONNEES.md` révision 69 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 198 et de `BASE_DE_DONNEES.md` révision 70 — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 199 et de `BASE_DE_DONNEES.md` révision 77 (sécurité : plus personne ne peut vider une table par `TRUNCATE`) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | §13 : **Revue → Chemins** (lot DK2) — vérifier, affiner, certifier, rejeter ou classer « bord de route » les chemins du dernier kilomètre collectés par Flotte ; banc e2e corrigé (31/31). Copie de `BASE_DE_DONNEES.md` révision 76. |
 | 2026-12-08 | Copie de `BASE_DE_DONNEES.md` révision 75 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 74 — aucun changement fonctionnel de l'appli. |
