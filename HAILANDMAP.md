@@ -504,6 +504,7 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 197 et de `BASE_DE_DONNEES.md` révision 69 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 198 et de `BASE_DE_DONNEES.md` révision 70 — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | CI « Tests » passée de Node 20 à **Node 22** : avec Node 20, la bibliothèque Supabase (WebSocket natif) et `navigator` manquaient, et 5 fichiers de test échouaient sur toutes les PR depuis plusieurs jours (local et Vercel déjà en Node 22). |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 209 (HailandX §106 : navigation et suivi synchronisés) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 208 et de `BASE_DE_DONNEES.md` révision 83 (Console HailandX, migration R6 appliquée) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 207 et de `BASE_DE_DONNEES.md` révision 82 (Console HailandX, lot R6) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 206 (Console HailandX : Pilotage) — aucun changement fonctionnel de l'appli. |
