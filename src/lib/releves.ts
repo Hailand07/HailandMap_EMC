@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { lireFiche, type FicheLieu, type Usage } from './lieu';
 
 /**
  * Relevés d'emplacement faits par les livreurs de la Flotte (HailandX §83–§84) : depuis que le client n'indique plus chez lui,
@@ -20,13 +21,15 @@ export interface Releve {
   courier_name: string | null;
   quartier: string | null;
   commune: string | null;
+  /** Fiche du lieu relevée par le livreur (§108) : type de lieu, cour, portail, couleur, bâtiments numérotés. Absente avant le 2026-12-09. */
+  fiche: FicheLieu | null;
 }
 
 /** Relevés d'un état (lecture réservée aux agents par la base). */
 export async function loadReleves(status: Releve['status']): Promise<Releve[]> {
   const { data, error } = await supabase.rpc('fn_releves', { p_status: status });
   if (error) throw error;
-  return (data ?? []) as Releve[];
+  return ((data ?? []) as Releve[]).map((r) => ({ ...r, fiche: lireFiche(r.fiche) }));
 }
 
 /** Lien temporaire vers la photo de la façade (stockage privé `hx-preuves`, lisible par les agents pour les relevés). */
@@ -45,4 +48,13 @@ export async function acceptReleve(id: string): Promise<string> {
 export async function refuseReleve(id: string, note: string): Promise<void> {
   const { error } = await supabase.rpc('fn_releve_refuser', { p_survey: id, p_note: note });
   if (error) throw error;
+}
+
+/** Pré-remplissage de la certification à partir de la fiche relevée (§108) : bâtiment du client (sinon le n° 1), étages, repère, contour. */
+export interface PrefillReleve { buildingType: string; floorsCount: number; landmarkNote: string | null; contour: [number, number][] | null }
+const TYPE: Record<Usage, string> = { habitation: 'R', commerce: 'C', mixte: 'M', bureau: 'A', autre: 'R' };
+export function prefillDepuisReleve(r: Pick<Releve, 'fiche' | 'repere'>): PrefillReleve | null {
+  const b = r.fiche?.batiments.find((x) => x.client) ?? r.fiche?.batiments[0];
+  if (!b) return null;
+  return { buildingType: TYPE[b.usage] ?? 'R', floorsCount: b.etages, landmarkNote: r.repere, contour: b.contour ?? null };
 }

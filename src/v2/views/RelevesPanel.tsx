@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { acceptReleve, facadeUrl, loadReleves, refuseReleve, type Releve } from '../../lib/releves';
+import { acceptReleve, facadeUrl, loadReleves, prefillDepuisReleve, refuseReleve, type PrefillReleve, type Releve } from '../../lib/releves';
+import { clientTexte, couleurDe, resumeBatiment, type FicheLieu } from '../../lib/lieu';
 import type { Declaration } from '../../lib/attachment';
 import { fmtDate } from '../common/status';
 
@@ -9,7 +10,7 @@ interface Props {
   /** Recharge les déclarations (l'adresse créée à l'approbation doit apparaître pour être certifiée). */
   onChanged: () => Promise<void> | void;
   /** Parcours existant « Certifier ce bâtiment » sur l'adresse créée. */
-  onCertify: (declarationId: string) => void;
+  onCertify: (declarationId: string, prefill?: PrefillReleve | null) => void;
   onCount?: (n: number) => void;
 }
 
@@ -97,13 +98,14 @@ export const RelevesPanel: React.FC<Props> = ({ declarations, onOpenPoint, onCha
         <aside aria-label="Détail du relevé" className="flex min-w-0 flex-1 flex-col overflow-y-auto bg-hx-panel p-[18px]">
           <div className="flex max-w-[560px] flex-col gap-4">
             <div>
-              <div className="text-[11px] tracking-[0.08em] text-hx-faint">RELEVÉ PAR LE LIVREUR À LA REMISE</div>
+              <div className="text-[11px] tracking-[0.08em] text-hx-faint">{selected.fiche ? 'RELEVÉ PAR LE LIVREUR APRÈS LA REMISE · FICHE DU LIEU' : 'RELEVÉ PAR LE LIVREUR À LA REMISE'}</div>
               <div className="mt-1 text-[18px] font-semibold">{selected.label} · {[selected.quartier, selected.commune].filter(Boolean).join(', ') || 'quartier non identifié'}</div>
               <div className="mt-1 font-mono text-[12px] text-hx-dim">{selected.lat.toFixed(6)}, {selected.lng.toFixed(6)}</div>
             </div>
             {photo
               ? <a href={photo} target="_blank" rel="noopener noreferrer"><img src={photo} alt="Façade relevée par le livreur" className="max-h-[320px] w-full rounded-lg border border-hx-line object-cover" /></a>
               : <div className="flex h-[180px] items-center justify-center rounded-lg border border-hx-line text-[12.5px] text-hx-faint">Photo de la façade…</div>}
+            {selected.fiche && <FicheReleve fiche={selected.fiche} />}
             <dl className="m-0 grid grid-cols-[150px_1fr] gap-y-2 text-[13px]">
               <dt className="text-hx-dim">Nom de l’adresse</dt><dd className="m-0">{selected.label}</dd>
               {selected.repere && (<><dt className="text-hx-dim">Repère</dt><dd className="m-0">{selected.repere}</dd></>)}
@@ -146,7 +148,7 @@ export const RelevesPanel: React.FC<Props> = ({ declarations, onOpenPoint, onCha
                 <div className={`rounded-lg border p-3.5 text-[13px] ${d?.certified_building_id ? 'border-hx-ok/40 bg-hx-ok/5' : 'border-hx-warn/40 bg-hx-warn/5'}`}>
                   <div className={`font-semibold ${d?.certified_building_id ? 'text-hx-ok' : 'text-hx-warn'}`}>{d?.certified_building_id ? 'Adresse du client rattachée au bâtiment certifié (niveau 3)' : 'Adresse du client créée : bâtiment à certifier'}</div>
                   {d && <div className="mt-1 font-mono text-[12px] text-hx-dim">{d.hailand_code}</div>}
-                  {!d?.certified_building_id && <button type="button" onClick={() => onCertify(id)} className="mt-3 h-[32px] rounded-lg bg-hx-accent px-3 text-[12.5px] font-semibold text-white">Certifier ce bâtiment (niveau 3)</button>}
+                  {!d?.certified_building_id && <button type="button" onClick={() => onCertify(id, prefillDepuisReleve(selected))} className="mt-3 h-[32px] rounded-lg bg-hx-accent px-3 text-[12.5px] font-semibold text-white">Certifier ce bâtiment (niveau 3)</button>}
                 </div>
               );
             })()}
@@ -158,3 +160,49 @@ export const RelevesPanel: React.FC<Props> = ({ declarations, onOpenPoint, onCha
     </div>
   );
 };
+
+const GENRE: Record<FicheLieu['genre'], string> = { batiment: 'Un bâtiment seul', cour: 'Une cour (concession)', immeuble: 'Un grand immeuble' };
+
+/**
+ * Fiche du lieu relevée par le livreur (§108) : plan schématique (cour en pointillé orange, bâtiments numérotés, portail) et une ligne
+ * par bâtiment. Elle pré-remplit la certification (« Certifier ce bâtiment ») : type, étages, repère et contour du bâtiment du client.
+ */
+function FicheReleve({ fiche }: { fiche: FicheLieu }) {
+  const c = couleurDe(fiche.couleur);
+  return (
+    <section aria-label="Fiche du lieu" className="flex flex-col gap-2.5 rounded-lg border border-hx-line p-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[13.5px] font-semibold">{GENRE[fiche.genre]}{fiche.genre === 'cour' ? ` · ${fiche.batiments.length} bâtiment${fiche.batiments.length > 1 ? 's' : ''}` : ''}</span>
+        {c && <span className="flex items-center gap-1.5 text-[12.5px] text-hx-dim"><i className="inline-block h-3 w-3 rounded-[3px] border border-white/30" style={{ background: c.hex }} />{fiche.genre === 'cour' ? 'Portail' : 'Porte'} {c.nom.toLowerCase()}</span>}
+      </div>
+      <PlanLieu fiche={fiche} />
+      {fiche.batiments.map((b) => (
+        <div key={b.n} className={`flex items-start gap-2.5 rounded-md px-2 py-1.5 text-[13px] ${b.client ? 'bg-hx-accent-soft' : ''}`}>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#c8f25a] text-[12px] font-bold text-[#12141c]">{b.n}</span>
+          <span className="flex flex-col"><span>{resumeBatiment(b)}</span>
+            <span className="text-[12px] text-hx-dim">{b.contour ? 'Contour repris de la carte' : 'Pas de contour : à tracer'}{b.client ? ` · le client : ${clientTexte(b.client)}` : ''}</span></span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/** Plan schématique du lieu, à l'échelle, nord en haut (aucune carte à charger). */
+function PlanLieu({ fiche }: { fiche: FicheLieu }) {
+  const pts: [number, number][] = [...(fiche.cour ?? []), ...(fiche.portail ? [fiche.portail] : []), ...fiche.batiments.flatMap((b) => [b.at, ...(b.contour ?? [])])];
+  if (!pts.length) return null;
+  const lat0 = pts.reduce((a, p) => a + p[1], 0) / pts.length, kx = Math.cos((lat0 * Math.PI) / 180);
+  const xs = pts.map((p) => p[0] * kx), ys = pts.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const W = 520, H = 220, m = 24, k = Math.min((W - 2 * m) / Math.max(x1 - x0, 1e-6), (H - 2 * m) / Math.max(y1 - y0, 1e-6));
+  const px = (p: [number, number]) => [m + (p[0] * kx - x0) * k + ((W - 2 * m) - (x1 - x0) * k) / 2, H - m - (p[1] - y0) * k - ((H - 2 * m) - (y1 - y0) * k) / 2];
+  const poly = (a: [number, number][]) => a.map((p) => px(p).join(',')).join(' ');
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Plan du lieu relevé" className="w-full rounded-md bg-[#0d1220]">
+      {fiche.cour && <polygon points={poly(fiche.cour)} fill="rgba(255,181,71,.08)" stroke="#ffb547" strokeWidth="2" strokeDasharray="7 5" />}
+      {fiche.batiments.map((b) => b.contour && <polygon key={`c${b.n}`} points={poly(b.contour)} fill="rgba(200,242,90,.25)" stroke="#c8f25a" strokeWidth="2" />)}
+      {fiche.batiments.map((b) => { const [x, y] = px(b.at); return <g key={b.n}><circle cx={x} cy={y} r="11" fill="#c8f25a" stroke="#12141c" strokeWidth="2" /><text x={x} y={y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#12141c">{b.n}</text></g>; })}
+      {fiche.portail && (() => { const [x, y] = px(fiche.portail!); return <g><circle cx={x} cy={y} r="8" fill="#fff" stroke="#12141c" strokeWidth="2" /><text x={x + 12} y={y + 4} fontSize="11" fill="#cfd3de">portail</text></g>; })()}
+    </svg>
+  );
+}

@@ -358,6 +358,14 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 - **Ensuite** (DK3, côté HailandX) : à la livraison suivante à cette adresse, Flotte et le suivi du client dessinent ce chemin en pointillé blanc après l'itinéraire, jusqu'à la porte.
 - Banc e2e : parcours « Revue → Chemins » ajouté ; corrigé au passage : la Revue s'ouvre sur « Relevés Flotte » (le banc clique maintenant « Demandes »), les lectures par `rpc` ne comptent plus comme des écritures, le journal de connexion (§94) est la seule écriture attendue à l'ouverture — **31/31 contrôles**.
 
+## 14. Fiche du lieu dans les Relevés Flotte (HailandX §108, 2026-12-09) — ✅ code ; ✅ migration `2027-01-10_lieu_releve.sql` (dépôt HailandX) appliquée en production le 2026-12-09
+- **Modèle commun** `src/lib/lieu.ts` (copie identique de `packages/kit/src/lieu.ts` de HailandX_Scorpion, + `lieu.test.ts`) : type de lieu, cour, portail, couleur, bâtiments numérotés (usage, occupation, étages, appartements par étage, étage et porte du client).
+- **Revue → Relevés Flotte** (`v2/views/RelevesPanel.tsx`) : quand le livreur a relevé le lieu après la remise, la fiche s'affiche avec un **plan schématique à l'échelle** (cour en pointillé orange, bâtiments numérotés, portail) et une ligne par bâtiment (« contour repris de la carte » ou « à tracer », le client).
+- **Certifier ce bâtiment** est pré-rempli depuis la fiche (`prefillDepuisReleve`, `App.tsx → handleCertify`) : type (habitation → R, commerce → C, mixte → M, bureau → A), étages, repère et contour du bâtiment du client.
+- L'approbation (`fn_releve_accepter`) reporte l'étage et la porte du client sur son adresse.
+- **Suite (étape 4 du plan)** : nouveau formulaire d'enregistrement sur le même parcours (toucher les bâtiments au lieu de les compter, fiches adaptatives, « Comme le n° 1 », options rares dans « Plus », contrôle final) et pré-remplissage complet d'une concession.
+
+
 ## 10. Journal des mises à jour
 
 | Date | Changement |
@@ -504,6 +512,15 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 197 et de `BASE_DE_DONNEES.md` révision 69 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie d'`ECOSYSTEME_HAILAND.md` révision 198 et de `BASE_DE_DONNEES.md` révision 70 — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | CI « Tests » passée de Node 20 à **Node 22** : avec Node 20, la bibliothèque Supabase (WebSocket natif) et `navigator` manquaient, et 5 fichiers de test échouaient sur toutes les PR depuis plusieurs jours (local et Vercel déjà en Node 22). |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 210 et de `BASE_DE_DONNEES.md` révision 84 (suivi du livreur en temps réel, HailandX §106.2) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 209 (HailandX §106 : navigation et suivi synchronisés) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 208 et de `BASE_DE_DONNEES.md` révision 83 (Console HailandX, migration R6 appliquée) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 207 et de `BASE_DE_DONNEES.md` révision 82 (Console HailandX, lot R6) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 206 (Console HailandX : Pilotage) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 205 (Console HailandX : espace Argent) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 204 et de `BASE_DE_DONNEES.md` révision 81 (colis en direct de la Console HailandX) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 203 et de `BASE_DE_DONNEES.md` révision 80 (table `prises_en_charge` de la Console HailandX) — aucun changement fonctionnel de l'appli. |
+| 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 202 (refonte de la Console HailandX) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 201 et de `BASE_DE_DONNEES.md` révision 79 — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 200 et de `BASE_DE_DONNEES.md` révision 78 (retraits approuvés par le rôle finance) — aucun changement fonctionnel de l'appli. |
 | 2026-12-08 | Copie d'`ECOSYSTEME_HAILAND.md` révision 199 et de `BASE_DE_DONNEES.md` révision 77 (sécurité : plus personne ne peut vider une table par `TRUNCATE`) — aucun changement fonctionnel de l'appli. |
@@ -513,3 +530,7 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 73 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 72 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 71 — aucun changement fonctionnel de l'appli. |
+| 2026-12-09 | ECOSYSTEME_HAILAND révision 211 recopiée. HailandX §107 : les bâtiments certifiés sont dessinés en 3D dans Flotte, le suivi du client, la Console et la fiche d'adresse ; leur hauteur vient du **nombre d'étages saisi au relevé** (`buildings.floor_count`, 3,2 m par étage) — à renseigner avec soin. Aucun changement de code dans HailandMap. |
+| 2026-12-09 | ECOSYSTEME_HAILAND révision 212 recopiée (migration `2027-01-09_batiments_3d.sql` appliquée : le contour des bâtiments certifiés porte le nombre d'étages). Aucun changement de code. |
+| 2026-12-09 | §14 : fiche du lieu dans Revue → Relevés Flotte (plan du lieu, bâtiments numérotés, certification pré-remplie) ; modèle commun `src/lib/lieu.ts` ; ECOSYSTEME_HAILAND révision 213 et BASE_DE_DONNEES révision 85 recopiées. |
+| 2026-12-09 | Migration `2027-01-10_lieu_releve.sql` appliquée : `fn_releves` renvoie la fiche du lieu. ECOSYSTEME_HAILAND révision 214 et BASE_DE_DONNEES révision 86 recopiées. |
