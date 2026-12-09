@@ -536,3 +536,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-09 | Migration `2027-01-10_lieu_releve.sql` appliquée : `fn_releves` renvoie la fiche du lieu. ECOSYSTEME_HAILAND révision 214 et BASE_DE_DONNEES révision 86 recopiées. |
 | 2026-12-09 | ECOSYSTEME_HAILAND révision 215 recopiée : §14 — Flotte jour / nuit et vue 3D (`HAILANDX.md` §109), atelier des bâtiments en cours. |
 | 2026-12-09 | ECOSYSTEME_HAILAND révision 216 recopiée : §14 — designs des bâtiments au choix dans Flotte, appartement du client, chantier de navigation (`HAILANDX.md` §110). |
+| 2026-12-09 | Fiche du lieu (`src/lib/lieu.ts`, copie de HailandX §110.1) : rang facultatif de la porte du client (`client.appt`, Règle d’Or : de droite à gauche, porte 204), affiché « 2ᵉ étage · porte 204 » dans Relevés Flotte. ECOSYSTEME_HAILAND révision 217 et BASE_DE_DONNEES révision 87 recopiés ; migration `2027-01-11_appartement.sql` appliquée. |
