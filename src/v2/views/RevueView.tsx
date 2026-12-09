@@ -5,6 +5,7 @@ import { MiniMap } from '../common/MiniMap';
 import { fmtDate, levelsOf, natureOf, StatusDot, typeLabel } from '../common/status';
 import { DemandesPanel } from './DemandesPanel';
 import { RelevesPanel } from './RelevesPanel';
+import type { PrefillReleve } from '../../lib/releves';
 import { CheminsPanel } from './CheminsPanel';
 import { ModificationsPanel } from './ModificationsPanel';
 import { loadPendingRevisions } from '../../lib/revisions';
@@ -22,7 +23,7 @@ interface Props {
   onOpenPoint: (lng: number, lat: number) => void;
   onLinkDeclaration: (declarationId: string, buildingId: string | null) => void | Promise<void>;
   /** Lance la certification demandée par un résident (parcours distinct d'un enregistrement ordinaire). */
-  onCertify: (declarationId: string) => void;
+  onCertify: (declarationId: string, prefill?: PrefillReleve | null) => void;
   onRefuseRequest: (declarationId: string, note: string) => void | Promise<void>;
   /** Recharge les déclarations (adresse créée par l'approbation d'un relevé Flotte, §84). */
   onAttachmentsChanged: () => Promise<void> | void;

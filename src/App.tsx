@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { PrefillReleve } from './lib/releves';
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { 
@@ -616,6 +617,7 @@ export default function App() {
   }, [contourTracing]);
   // Certification demandée par un résident (NavigationX) : parcours distinct d'un enregistrement ordinaire.
   const [certification, setCertification] = useState<Declaration | null>(null);
+  const [prefillReleve, setPrefillReleve] = useState<PrefillReleve | null>(null);
   
   useEffect(() => {
     clickedCoordsRef.current = clickedCoords;
@@ -2330,11 +2332,14 @@ export default function App() {
   }, [true]);
 
   // Certification demandée par un résident : ouvre l'atelier sur le bâtiment déclaré, demande affichée et pré-remplie.
-  const handleCertify = (declarationId: string) => {
+  // §108 : depuis un relevé Flotte, la fiche du lieu pré-remplit la certification (type, étages, repère, contour du bâtiment du client).
+  const handleCertify = (declarationId: string, releve?: PrefillReleve | null) => {
     const d = declarations.find((x) => x.id === declarationId);
     const p = d ? declarationPoint(d) : null;
     if (!d || !p) return;
-    const geometry = d.osm_polygon_geom ? sanitizeGeometry(d.osm_polygon_geom) : sanitizeGeometry(generateSquarePolygon(p[0], p[1], 5));
+    setPrefillReleve(releve ?? null);
+    const geometry = releve?.contour && releve.contour.length >= 4 ? sanitizeGeometry({ type: 'Polygon', coordinates: [releve.contour] })
+      : d.osm_polygon_geom ? sanitizeGeometry(d.osm_polygon_geom) : sanitizeGeometry(generateSquarePolygon(p[0], p[1], 5));
     setSelectedBuilding(null);
     setSheetOpen(false);
     setCertification(d);
@@ -2778,7 +2783,7 @@ export default function App() {
               <InteractiveBuildingForm
                 clickedCoords={clickedCoords}
                 buildings={buildings}
-                prefill={certification ? {
+                prefill={certification && prefillReleve ? prefillReleve : certification ? {
                   buildingType: certification.declared_building_type,
                   // NavigationX compte les niveaux RDC compris ; HailandMap compte les étages au-dessus du RDC.
                   floorsCount: certification.declared_floor_count != null ? Math.max(0, certification.declared_floor_count - 1) : null,
