@@ -522,3 +522,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 73 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 72 — aucun changement fonctionnel de l'appli. |
 | 2026-12-07 | Copie de `BASE_DE_DONNEES.md` révision 71 — aucun changement fonctionnel de l'appli. |
+| 2026-12-09 | ECOSYSTEME_HAILAND révision 211 recopiée. HailandX §107 : les bâtiments certifiés sont dessinés en 3D dans Flotte, le suivi du client, la Console et la fiche d'adresse ; leur hauteur vient du **nombre d'étages saisi au relevé** (`buildings.floor_count`, 3,2 m par étage) — à renseigner avec soin. Aucun changement de code dans HailandMap. |
