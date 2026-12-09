@@ -534,3 +534,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-09 | ECOSYSTEME_HAILAND révision 212 recopiée (migration `2027-01-09_batiments_3d.sql` appliquée : le contour des bâtiments certifiés porte le nombre d'étages). Aucun changement de code. |
 | 2026-12-09 | §14 : fiche du lieu dans Revue → Relevés Flotte (plan du lieu, bâtiments numérotés, certification pré-remplie) ; modèle commun `src/lib/lieu.ts` ; ECOSYSTEME_HAILAND révision 213 et BASE_DE_DONNEES révision 85 recopiées. |
 | 2026-12-09 | Migration `2027-01-10_lieu_releve.sql` appliquée : `fn_releves` renvoie la fiche du lieu. ECOSYSTEME_HAILAND révision 214 et BASE_DE_DONNEES révision 86 recopiées. |
+| 2026-12-09 | ECOSYSTEME_HAILAND révision 215 recopiée : §14 — Flotte jour / nuit et vue 3D (`HAILANDX.md` §109), atelier des bâtiments en cours. |
