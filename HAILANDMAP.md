@@ -539,3 +539,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-09 | Fiche du lieu (`src/lib/lieu.ts`, copie de HailandX §110.1) : rang facultatif de la porte du client (`client.appt`, Règle d’Or : de droite à gauche, porte 204), affiché « 2ᵉ étage · porte 204 » dans Relevés Flotte. ECOSYSTEME_HAILAND révision 217 et BASE_DE_DONNEES révision 87 recopiés ; migration `2027-01-11_appartement.sql` appliquée. |
 | 2026-12-14 | ECOSYSTEME_HAILAND révision 218 recopiée : §14 — passage de session entre applications supprimé (sécurité, `HAILANDX.md` §118) ; HailandMap non concerné (agents par e-mail ou SMS). |
 | 2026-12-14 | ECOSYSTEME_HAILAND révision 219 : passage coupé aussi côté serveur (§118). |
+| 2026-12-15 | ECOSYSTEME_HAILAND révision 220 recopiée : paiement en ligne ouvert à tous (HailandX §119). |
