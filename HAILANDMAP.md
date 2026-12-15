@@ -541,3 +541,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-14 | ECOSYSTEME_HAILAND révision 219 : passage coupé aussi côté serveur (§118). |
 | 2026-12-15 | ECOSYSTEME_HAILAND révision 220 recopiée : paiement en ligne ouvert à tous (HailandX §119). |
 | 2026-12-15 | ECOSYSTEME_HAILAND révision 221 recopiée : §14 — trois filets de sécurité à faire. |
+| 2026-12-15 | ECOSYSTEME_HAILAND révision 222 recopiée (§14 : comptes de test, sauvegarde). |
