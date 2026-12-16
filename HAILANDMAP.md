@@ -540,3 +540,7 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-14 | ECOSYSTEME_HAILAND révision 218 recopiée : §14 — passage de session entre applications supprimé (sécurité, `HAILANDX.md` §118) ; HailandMap non concerné (agents par e-mail ou SMS). |
 | 2026-12-14 | ECOSYSTEME_HAILAND révision 219 : passage coupé aussi côté serveur (§118). |
 | 2026-12-15 | ECOSYSTEME_HAILAND révision 220 recopiée : paiement en ligne ouvert à tous (HailandX §119). |
+| 2026-12-15 | ECOSYSTEME_HAILAND révision 221 recopiée : §14 — trois filets de sécurité à faire. |
+| 2026-12-15 | ECOSYSTEME_HAILAND révision 222 recopiée (§14 : comptes de test, sauvegarde). |
+| 2026-12-16 | ECOSYSTEME_HAILAND révision 223 et BASE_DE_DONNEES révision 88 recopiés : table `facades_client` (HailandX §120). Suite prévue : vérifier les photos des clients dans la Revue (`fn_facade_client_decider`). |
+| 2026-12-16 | ECOSYSTEME_HAILAND révision 224 et BASE_DE_DONNEES révision 89 recopiés : migration `facades_client` appliquée (HailandX §120). |
