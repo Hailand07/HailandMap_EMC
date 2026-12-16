@@ -546,3 +546,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 224 et BASE_DE_DONNEES révision 89 recopiés : migration `facades_client` appliquée (HailandX §120). |
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 225 recopiée : paiement en espèces jamais bloquant (HailandX §121). |
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 226 et BASE_DE_DONNEES révision 90 recopiés : façades des boutiques (HailandX §122) ; à vérifier aussi dans la Revue quand l'écran existera. |
+| 2026-12-16 | ECOSYSTEME_HAILAND révision 227 et BASE_DE_DONNEES révision 91 recopiés : migration façades des boutiques appliquée (HailandX §122). |
