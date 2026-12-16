@@ -543,3 +543,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-15 | ECOSYSTEME_HAILAND révision 221 recopiée : §14 — trois filets de sécurité à faire. |
 | 2026-12-15 | ECOSYSTEME_HAILAND révision 222 recopiée (§14 : comptes de test, sauvegarde). |
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 223 et BASE_DE_DONNEES révision 88 recopiés : table `facades_client` (HailandX §120). Suite prévue : vérifier les photos des clients dans la Revue (`fn_facade_client_decider`). |
+| 2026-12-16 | ECOSYSTEME_HAILAND révision 224 et BASE_DE_DONNEES révision 89 recopiés : migration `facades_client` appliquée (HailandX §120). |
