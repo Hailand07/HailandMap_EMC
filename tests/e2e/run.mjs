@@ -80,7 +80,7 @@ async function mockSupabase(page, { agent = 'admin', registry = 'ok', writes = [
     const req = r.request();
     const table = req.url().split('/rest/v1/')[1].split(/[?/]/)[0];
     // Les fonctions de lecture (listes de la Revue) passent par POST /rpc : ce ne sont pas des écritures.
-    if (table === 'rpc' && /^rpc\/(fn_releves|fn_chemins|fn_pending_revisions|fn_building_revisions)\b/.test(req.url().split('/rest/v1/')[1])) return r.fulfill({ json: [] });
+    if (table === 'rpc' && /^rpc\/(fn_releves|fn_chemins|fn_facades_revue|fn_pending_revisions|fn_building_revisions)\b/.test(req.url().split('/rest/v1/')[1])) return r.fulfill({ json: [] });
     if (req.method() !== 'GET') {
       writes.push({ method: req.method(), table: table === 'rpc' ? req.url().split('/rest/v1/')[1].split('?')[0] : table, body: req.postData() || '' });
       return r.fulfill({ status: 201, json: [] });
@@ -237,6 +237,34 @@ async function main() {
       check('certification : le tracé affiné est envoyé, sans le point imprécis, et finit à la porte',
         d?.p_statut === 'certifie' && Array.isArray(d.p_points) && d.p_points.length >= 2 && !d.p_points.some((p) => p[0] === -13.67785) && d.p_points[d.p_points.length - 1][0] === -13.6775, JSON.stringify(d).slice(0, 200));
       check('aucune erreur de page (Chemins)', errors.length === 0, errors.join(' | ').slice(0, 300));
+      await page.context().close();
+    }
+
+    // 2 quater. Revue → Façades (HailandX §123) : photo de façade à vérifier, rejet avec motif, acceptation
+    {
+      const errors = [];
+      const decisions = [];
+      const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+      page.on('pageerror', (e) => errors.push(e.message));
+      await mockSupabase(page, { agent: 'admin', registry: 'one' });
+      const FACADE = { id: 'f1', genre: 'photo', statut: 'a_verifier', photo: null, note: null, created_at: '2026-12-18T09:00:00Z', decided_at: null,
+        adresse: { id: 'a1', quartier: 'Coleah Domino', commune: 'Matam', hailand_code: 'HX-123', level: 2, lat: 9.5306, lng: -13.6779 },
+        boutique: null, source: 'client', auteur_nom: 'Mariama', auteur_tel: '62••••12', connue: null, signalee: null, photo_client: null };
+      await page.route('**/rest/v1/rpc/fn_facades_revue*', (r) => r.fulfill({ json: [FACADE] }));
+      await page.route('**/rest/v1/rpc/fn_facade_client_decider*', (r) => { decisions.push(JSON.parse(r.request().postData() || '{}')); return r.fulfill({ status: 204, body: '' }); });
+      await login(page);
+      await page.getByRole('button', { name: 'Revue', exact: true }).first().waitFor({ timeout: 25000 });
+      await page.getByRole('button', { name: 'Revue', exact: true }).first().click();
+      await page.getByRole('button', { name: /^Façades/ }).click();
+      check('Revue : onglet « Façades » avec la photo à vérifier', await page.getByRole('button', { name: /Coleah Domino · Matam/ }).first().waitFor({ timeout: 8000 }).then(() => true).catch(() => false));
+      if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/revue-facades.png` });
+      await page.getByRole('button', { name: 'Rejeter…' }).click();
+      check('rejet d’une photo de façade : le motif est exigé (5 caractères)', await page.getByRole('button', { name: 'Confirmer le rejet' }).isDisabled().catch(() => false));
+      await page.getByRole('button', { name: 'Annuler' }).click();
+      await page.getByRole('button', { name: 'Accepter la photo' }).click();
+      await page.waitForTimeout(500);
+      check('acceptation : la décision est envoyée', decisions[0]?.p_id === 'f1' && decisions[0]?.p_accepter === true, JSON.stringify(decisions[0] ?? null));
+      check('aucune erreur de page (Façades)', errors.length === 0, errors.join(' | ').slice(0, 300));
       await page.context().close();
     }
 
