@@ -366,6 +366,11 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 - **Suite (étape 4 du plan)** : nouveau formulaire d'enregistrement sur le même parcours (toucher les bâtiments au lieu de les compter, fiches adaptatives, « Comme le n° 1 », options rares dans « Plus », contrôle final) et pré-remplissage complet d'une concession.
 
 
+## 15. Revue → Façades (HailandX §123, 2026-12-19, maquette validée par le fondateur) — ✅ code ; ⏳ migration `2027-01-15_revue_facades.sql` (dépôt HailandX) à appliquer
+- **Onglet « Façades »** (`src/v2/views/FacadesPanel.tsx`, `src/lib/facades.ts` + `facades.test.ts`) après « Chemins » : filtres « À vérifier », « Signalées », « Acceptées », « Rejetées » (fonction `fn_facades_revue`, agents seulement). Pour chaque photo : la photo (stockage privé `hx-preuves`, adresse signée), la **vue du ciel** (image Mapbox statique), la façade déjà connue ou la photo contestée ; auteur (client, vendeur, livreur ; téléphone masqué), quartier, commune, Hailand Code, niveau de l'adresse.
+- **Décider** : « Accepter la photo » / « Rejeter… » (motif d'au moins 5 caractères, envoyé à l'auteur) par `fn_facade_client_decider` ; pour un signalement, « Le client a raison : retirer la photo » / « La photo est juste : la remettre » par `fn_facade_signalement_decider`. « Voir l'adresse sur la carte », « Agrandir la photo », raccourcis a, r, ↑, ↓.
+- Banc e2e : parcours « Revue → Façades » ajouté (35/35 contrôles).
+
 ## 10. Journal des mises à jour
 
 | Date | Changement |
@@ -547,3 +552,4 @@ Flotte enregistrera le chemin du livreur entre la fin de la route (Mapbox) et la
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 225 recopiée : paiement en espèces jamais bloquant (HailandX §121). |
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 226 et BASE_DE_DONNEES révision 90 recopiés : façades des boutiques (HailandX §122) ; à vérifier aussi dans la Revue quand l'écran existera. |
 | 2026-12-16 | ECOSYSTEME_HAILAND révision 227 et BASE_DE_DONNEES révision 91 recopiés : migration façades des boutiques appliquée (HailandX §122). |
+| 2026-12-19 | §15 : **Revue → Façades** (HailandX §123, maquette validée) — vérifier les photos de façade (accepter, rejeter avec motif) et trancher les signalements ; banc e2e 35/35. ECOSYSTEME_HAILAND révision 228 et BASE_DE_DONNEES révision 92 recopiés. ⏳ Migration `2027-01-15_revue_facades.sql` à appliquer. |
